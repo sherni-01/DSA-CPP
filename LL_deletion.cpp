@@ -74,16 +74,66 @@ void CLL_print(CNode*& head){
     }while(curr!=head);
     cout<<"HEAD";
 }
-void CLL_front(CNode*& head){
+void CLL_delfront(CNode*& head){
     if(head==nullptr){cout<<"Empty list";return;}
-    CNode* curr=head;
-    do{
-        curr=curr->next;
-    }while(curr->next!=head);
-    
+    if(head->next==head){
+        delete head;
+        head=nullptr;
+        return;
+    }
+    CNode* last=head;
+    CNode* temp=head;
+    while(last->next!=head){
+        last=last->next;
+    }
+    last->next=head->next;
+    head=head->next;
+    delete temp;
+}
+void CLL_delend(CNode*& head){
+    if(head==nullptr){cout<<"Empty list";return;}
+    if(head->next==head){
+        delete head;
+        head=nullptr;
+        return;
+    }
+    CNode* last=head;
+    while(last->next->next!=head){
+        last=last->next;
+    }
+    delete last->next;
+    last->next=head;
+    return;
 
 }
+void CLL_delidx(CNode*& head,int idx){
+    if(idx<0){cout<<"Invalid index";return;}
+    if(idx==0){CLL_delfront(head);return;}
+    if(head==nullptr){cout<<"Cant delete from empty list";return;}
 
+    CNode* curr=head;
+    for(int i=0;i<idx-1 && curr->next!=head;i++){
+        curr=curr->next;
+    }
+    if(curr==head|| curr->next==head){cout<<"Invalid idx";return;}
+
+    CNode* temp=curr->next;
+    curr->next=temp->next;
+    delete temp;
+}
+void CLL_delval(CNode*& head,int val){
+    if(head==nullptr){cout<<"Cant delete from empty list";return;}
+    if(head->data ==val){CLL_delfront(head);return;}
+
+    CNode* curr=head;
+    while(curr->next!=head && curr->next->data !=val ){
+        curr=curr->next;
+    }
+    if(curr->next==head){cout<<"Value does'nt exist";return;}
+    CNode* temp=curr->next;
+    curr->next=temp->next;
+    delete temp;
+}
 int main(){
     //..SINGLY LINKED LIST..
     Node* head = new Node(10);
@@ -109,10 +159,10 @@ int main(){
     b->next = c;
     c->next = head3;
 
-    //CLL_delFront(head3);
-    //CLL_delEnd(head3);
-    //CLL_delValue(head3, 20);
-    //CLL_delPos(head3, 1);
+    //CLL_delfront(head3);
+    //CLL_delend(head3);
+    //CLL_delval(head3, 200);
+    CLL_delidx(head3, 1);
     CLL_print(head3);
 
 }

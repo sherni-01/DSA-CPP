@@ -76,7 +76,7 @@ int main(){
     //}
     return 0;
 }*/
-#include <iostream>
+/*#include <iostream>
 using namespace std;
 class checking{
     public:
@@ -86,7 +86,10 @@ class checking{
     }
     void check(){
         if(val%2==0){
-            throw checking();
+            throw checking();//temporary object created ,passed to catch
+            //throw *this;
+        }else{
+            cout<<"No exception";
         }
     }
     void display(){
@@ -96,12 +99,83 @@ class checking{
 int main(){
     int x;
     cin>>x;
-    try{
-        checking ch;
+    checking ch;
         ch.getdata(x);
+    try{
+        ch.check();
     }
     catch(checking c){
         c.display();
     }
     return 0;
+}*/
+/*#include <iostream>
+using namespace std;
+class class1{
+    public:
+    int x;
+    void getdata(int val){
+        x=val;
+    }
+    void check(){
+        try{
+            if(x<0){
+                throw x;
+            }
+        }
+        catch(int x){
+            cout<<"Exception caught in check()"<<endl;
+            throw; //rethrow
+        } 
+    }
+};
+int main(){
+    class1 obj;
+    int val;
+    cin>>val;
+    try{
+        obj.getdata(val);
+        obj.check();
+    }
+    catch(int x){
+        cout<<"Invalid input,negative number"<<endl;
+    }
+    return 0;
+}*/
+#include <iostream>
+using namespace std;
+template<class t>
+t largest(t a,t b,t c){
+    if((a>b)&&(a>c)){
+        return a;
+    }else if((b>a)&&(b>c)){
+        return b;
+    }else{
+        return c;
+    }
+}
+template<class q2>
+q2 swap1(q2 a,q2 b){
+    q2 c=a;
+    a=b;
+    b=c;
+    cout<<a<<" "<<b<<endl;  
+}
+template <class t1,class t2>
+void sum(t1 a,t2 b){
+    cout<<a+b;
+}
+int main(){
+    int a,b,c;cout<<"Enter 3 integers: ";cin>>a>>b>>c;
+    double d1,d2,d3;cout<<"Enter 3 double: ";cin>>d1,d2,d3;
+    cout<<"Largest: "<<largest<int>(a,b,c)<<endl;
+
+    cout<<"Before swap a,b : "<<a<<" "<<b<<endl;
+    cout<<"After swap a,b : ";
+    swap1<int>(a,b);
+
+    cout<<"Sum of int + double: ";
+    sum<int,double>(a,d1);
+    return 0;
+
 }
